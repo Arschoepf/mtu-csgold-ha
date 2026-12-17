@@ -38,15 +38,15 @@ Copy `custom_components/mtu_csgold` into your Home Assistant config's
 
 | File | Purpose |
 |---|---|
-| `csauth.py` | Shared auth/session handling (macOS Keychain, `__sesstok` login, persisted session cookie) |
-| `cardservices-query.py` | Fetches the card-tap ledger (`access_view.php`) |
-| `balance-check.py` | Fetches account balances + meal-plan swipes (`welcome.php`) |
-| `tap-manager.py` | Watches the ledger; logs new taps and checks balances after each swipe |
+| `cli/csauth.py` | Shared auth/session handling (macOS Keychain, `__sesstok` login, persisted session cookie) |
+| `cli/cardservices-query.py` | Fetches the card-tap ledger (`access_view.php`) |
+| `cli/balance-check.py` | Fetches account balances + meal-plan swipes (`welcome.php`) |
+| `cli/tap-manager.py` | Watches the ledger; logs new taps and checks balances after each swipe |
 
 ### First-time setup (one command)
 
 ```bash
-python3 cardservices-query.py --login
+python3 cli/cardservices-query.py --login
 ```
 
 This prompts for your MTU username and password, stores the password in the
@@ -58,22 +58,22 @@ scripts fetch automatically — no manual cookie exports.
 
 ```bash
 # Print the tap ledger as JSON to the terminal
-python3 cardservices-query.py
+python3 cli/cardservices-query.py
 
 # Save as CSV / TSV
-python3 cardservices-query.py -f csv -o taps.csv
-python3 cardservices-query.py -f tsv -o taps.tsv
+python3 cli/cardservices-query.py -f csv -o taps.csv
+python3 cli/cardservices-query.py -f tsv -o taps.tsv
 
-# Watch continuously for new taps (appends each new entry to tap_log.jsonl;
+# Watch continuously for new taps (appends each new entry to cli/tap_log.jsonl;
 # also runs balance-check after every newly detected swipe)
-python3 tap-manager.py            # checks every 5 s
-python3 tap-manager.py --interval 60
+python3 cli/tap-manager.py            # checks every 5 s
+python3 cli/tap-manager.py --interval 60
 
 # Balances / meal swipes
-python3 balance-check.py                  # one-shot, human-readable
-python3 balance-check.py --json           # one-shot, JSON
-python3 balance-check.py --watch           # every 15 min (default)
-python3 balance-check.py --watch --interval 900
+python3 cli/balance-check.py                  # one-shot, human-readable
+python3 cli/balance-check.py --json           # one-shot, JSON
+python3 cli/balance-check.py --watch           # every 15 min (default)
+python3 cli/balance-check.py --watch --interval 900
 ```
 
 Change detection: `balance-check.py --watch` only alerts (and logs) when a
@@ -94,7 +94,7 @@ export CARDSERVICES_PASS=your_password
 The old exported-cookie flow still works if you ever need it:
 
 ```bash
-python3 cardservices-query.py -i cookie.json
+python3 cli/cardservices-query.py -i cookie.json
 ```
 
 ## Notes
