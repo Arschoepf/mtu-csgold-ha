@@ -20,16 +20,24 @@ so multiple cardholders can be monitored in parallel.
 
 ## Install
 
-1. Copy the `mtu_csgold` folder into your Home Assistant config:
-   ```bash
-   cp -R custom_components/mtu_csgold /config/custom_components/
-   ```
-2. Restart Home Assistant.
-3. Go to **Settings → Devices & Services → Add Integration → "MTU CS
+**Marketplace (Home Assistant 2026.11+):** Settings → Marketplace →
+**Add from link**, enter `Arschoepf/mtu-csgold-ha`, then install the
+integration from the repository page and restart if prompted.
+
+**Manual (any HA version):** copy the integration folder into your
+Home Assistant config and restart:
+
+```bash
+cp -R custom_components/mtu_csgold /config/custom_components/
+```
+
+### Setup
+
+1. Go to **Settings → Devices & Services → Add Integration → "MTU CS
    Gold"**. Enter the MTU username, password, and tap poll interval
    (default 5 s, minimum 5 s). Credentials are verified against the live
    site during setup, so a typo fails immediately with a clear error.
-4. Repeat step 3 for each additional person you want to monitor.
+2. Repeat for each additional person you want to monitor.
 
 If the integration icon doesn't appear on the integrations page right after
 a restart, do a hard refresh (Cmd+Shift+R) — brand images are cached by the

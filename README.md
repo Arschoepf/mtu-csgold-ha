@@ -14,14 +14,25 @@ Two ways to use it:
 
 | | Best for | Where |
 |---|---|---|
-| **Home Assistant integration** | Dashboards, automations, always-on monitoring | [`home-assistant/`](home-assistant/README.md) |
+| **Home Assistant integration** | Dashboards, automations, always-on monitoring | [`custom_components/mtu_csgold/`](docs/home-assistant.md) |
 | **CLI tools** | Terminal audits, cron jobs, non-HA setups | below |
 
 ## Home Assistant integration
 
 Self-contained custom integration — see the
-[dedicated README](home-assistant/README.md) for install, entity
-reference, polling options, and idle semantics.
+[detailed docs](docs/home-assistant.md) for the entity reference, polling
+options, and idle semantics.
+
+### Install via the Marketplace (Home Assistant 2026.11+)
+
+**Settings → Marketplace → Add from link**, then enter
+`Arschoepf/mtu-csgold-ha` (or the full GitHub URL). The repository is
+Marketplace-ready (`hacs.json` + root `custom_components/` layout).
+
+### Manual install (any HA version)
+
+Copy `custom_components/mtu_csgold` into your Home Assistant config's
+`custom_components/` folder and restart.
 
 ## CLI tools
 
@@ -99,3 +110,7 @@ python3 cardservices-query.py -i cookie.json
   message instead of silently producing empty output.
 - Runtime files (`session_cookies.json`, `settings.json`, state/log files)
   are gitignored — never commit them.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
