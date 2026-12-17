@@ -1,0 +1,53 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "MTU CS Gold",
+        "description": "Connect an MTU card account to monitor card taps, account balances, and meal-plan swipes. Add one entry per person.",
+        "data": {
+          "username": "MTU username",
+          "password": "MTU password",
+          "tap_interval": "Poll interval in seconds"
+        },
+        "data_description": {
+          "tap_interval": "How often to check the tap ledger (minimum 5 seconds)."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Login failed — please check the username and password.",
+      "cannot_connect": "Could not reach cardservices.mtu.edu. Check your network connection."
+    },
+    "abort": {
+      "already_configured": "That account is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Reconfigure MTU CS Gold",
+        "description": "Update the password or polling interval for this account. The username cannot be changed — to monitor a different account, add a second config entry.",
+        "data": {
+          "password": "MTU password",
+          "tap_interval": "Tap ledger poll interval (seconds)",
+          "balance_interval": "Balance poll interval (seconds)",
+          "idle_interval": "Idle poll interval (seconds, 0 = disabled)",
+          "idle_after": "Idle buffer (seconds)",
+          "reload_all_entries": "Reload all accounts after saving"
+        },
+        "data_description": {
+          "password": "Leave blank to keep the current password.",
+          "tap_interval": "How often to check the tap ledger (minimum 5 seconds).",
+          "balance_interval": "How often to check balances/meal swipes. Balances also refresh immediately after any new tap, so this can be slow.",
+          "idle_interval": "Poll interval used while the account is quiet. This is the on/off switch for idle stretching: 0 disables it (always poll at the tap interval).",
+          "idle_after": "How long the account must be quiet (no new taps) before polling relaxes to the idle interval. Default 1800 (30 minutes). The quiet clock starts at HA startup and resets on every new tap. Setting 0 makes every moment count as quiet: polling then runs at the idle interval permanently and the tap interval is ignored.",
+          "reload_all_entries": "Also reload every other MTU CS Gold account entry after saving this one."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Login failed — please check the username and password.",
+      "cannot_connect": "Could not reach cardservices.mtu.edu. Check your network connection."
+    }
+  }
+}

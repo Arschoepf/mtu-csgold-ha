@@ -1,0 +1,13 @@
+{
+  "domain": "mtu_csgold",
+  "name": "MTU CS Gold",
+  "codeowners": [],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://cardservices.mtu.edu",
+  "integration_type": "service",
+  "iot_class": "polling",
+  "issue_tracker": "",
+  "requirements": ["beautifulsoup4"],
+  "version": "1.0.0"
+}

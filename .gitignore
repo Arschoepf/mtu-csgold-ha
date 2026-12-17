@@ -1,0 +1,15 @@
+# Runtime / state / secrets — never commit these
+session_cookies.json
+settings.json
+cookie.json
+*_state.json
+*_log.jsonl
+balance_log.jsonl
+tap_log.jsonl
+
+# Python
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
